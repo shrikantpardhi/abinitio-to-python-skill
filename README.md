@@ -2,6 +2,33 @@
 
 Cross-platform agent skill and plugin for migrating **Ab Initio** jobs (`.ksh`, `.sh`, `.cfg`, `.dat`, `.graph`, `.mp`, `.xfr`, `.dml`, `.lkp`) to resource-efficient **Python (Polars / PyArrow)** for **OpenShift** and **CI/CD**.
 
+## Quick Install (Anyone Can Install)
+
+### macOS / Linux / Git Bash
+```bash
+# Install globally for GitHub Copilot (~/.copilot/skills), Devin (~/.agents/skills), and Antigravity
+curl -fsSL https://raw.githubusercontent.com/shrikantpardhi/abinitio-to-python-skill/main/install.sh | bash
+
+# Or install into the current project only (.github/skills, .agents/skills, .devin)
+curl -fsSL https://raw.githubusercontent.com/shrikantpardhi/abinitio-to-python-skill/main/install.sh | bash -s -- --scope project
+```
+
+### Windows (PowerShell)
+```powershell
+# Install globally for GitHub Copilot, Devin, and Antigravity
+irm https://raw.githubusercontent.com/shrikantpardhi/abinitio-to-python-skill/main/install.ps1 | iex
+
+# Or clone and install into a specific project
+git clone https://github.com/shrikantpardhi/abinitio-to-python-skill.git
+cd abinitio-to-python-skill
+.\install.ps1 -Target all -Scope user
+```
+
+### Manual / `skills` CLI
+```bash
+npx skills add shrikantpardhi/abinitio-to-python-skill
+```
+
 ## Repository Layout
 - **GitHub Copilot**:
   - `.github/copilot-instructions.md`
