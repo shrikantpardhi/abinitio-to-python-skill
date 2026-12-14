@@ -63,6 +63,7 @@ Present the **As-Is vs. Proposed Redesign** summary alongside the **Missing & Re
 3. **Flow Simplifications**: Proposed elimination of intermediate temp files or `Sort`+`Dedup` / multi-`Reformat` collapses into single-pass Polars `LazyFrame` pipelines.
 4. **Output Parity & Business Rules**: Confirm **every exact Ab Initio output filename** (`data/outputs/`), delimiter, null representation, header/trailer rule, and the extracted `BR-*` business rules / `AC-*` acceptance criteria in the BRD.
 5. **Dependencies (`dependencies.json`)**: Confirm the separate logging framework package/init function and internal accelerator wheels.
+6. **Optional Infra & Org Docker Base Image**: Ask if the user wants to generate **optional** `helm/` (`Chart.yaml`, `values.yaml`) and `pipeline.yml` (CI/CD), and confirm the **organization base Docker image** for `Dockerfile` (checking agent/Devin memory/context first if available).
 
 **Do NOT proceed to Phase 3 until the user responds. Once the user responds, update `docs/<job_name>_migration_doc.md` (recording their answers in Section 7) and `docs/<job_name>_business_requirements.md`, and execute Phase 3 & Phase 4 strictly according to the user's response.**
 
@@ -104,11 +105,11 @@ jil/
   <job_name>.jil                 # new Autosys JIL from templates/autosys_job.jil
 tests/
   test_<job_name>_parity.py      # from templates/test_parity_template.py
-helm/
-  Chart.yaml                     # from templates/helm_Chart.yaml (ONLY Chart.yaml & values.yaml in helm/)
+helm/                            # OPTIONAL (generate only if user confirms in Phase 2; ONLY Chart.yaml & values.yaml)
+  Chart.yaml                     # from templates/helm_Chart.yaml
   values.yaml                    # from templates/helm_values.yaml
-pipeline.yml                     # CI/CD pipeline (from templates/pipeline.yml)
-Dockerfile                       # OpenShift non-root Python image (from templates/Dockerfile)
+pipeline.yml                     # OPTIONAL CI/CD pipeline (generate only if user confirms; use org/Devin context if available)
+Dockerfile                       # OpenShift non-root Python image (from templates/Dockerfile; use org base image)
 env.example                      # Mandatory ENVIRONMENT & CLUSTER (from templates/env.example)
 entrypoint.sh                    # Container entrypoint script (from templates/entrypoint.sh)
 requirements.txt                 # Python dependencies & wheels (from templates/requirements.txt)

@@ -75,4 +75,5 @@ flowchart LR
 | `REQ-001` | Missing File | `<e.g., missing .dml or .xfr referenced in .mp>` | Needed for exact schema/transform | `<Provide file or confirm inference>` | |
 | `REQ-002` | DB-to-File / Consolidation | `<e.g., DB table X -> flat/Parquet file>` | Python uses file inputs instead of DB | `<Confirm file format & path in data/inputs/>` | |
 | `REQ-003` | Dependencies | `<e.g., dependencies.json / logging / wheels>` | Required for logging & accelerator wiring | `<Provide dependencies.json or confirm adapter>` | |
-| `REQ-004` | OpenShift / Harness / Autosys | `<e.g., CPU/mem limits, pipeline_id, JIL machine>` | Needed for `helm/values.yaml` & `jil/` | `<Provide values or confirm defaults>` | |
+| `REQ-004` | OpenShift / CI-CD / Autosys | `<e.g., CPU/mem limits, pipeline_id, JIL machine>` | Needed for `jil/` & optional `helm/`/`pipeline.yml` | `<Provide values or confirm defaults>` | |
+| `REQ-005` | Optional Infra & Base Image | `Generate helm/ & pipeline.yml? Org base Docker image?` | `helm/` and `pipeline.yml` are optional; base image varies by org | `<Confirm yes/no for helm/ & pipeline.yml + base image>` | |
