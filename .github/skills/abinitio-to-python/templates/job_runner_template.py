@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -14,6 +16,19 @@ import polars as pl
 import yaml
 
 from dependencies_adapter_template import init_logging, load_accelerators, load_dependencies_config
+
+
+def resolve_run_date(control_file: Path) -> dt.date:
+    """Read run date from data/control/control.dat; default to current date if missing or empty."""
+    if control_file.exists():
+        raw = control_file.read_text(encoding="utf-8").strip()
+        if raw:
+            match = re.search(r"(\d{4}-\d{2}-\d{2}|\d{8})", raw)
+            if match:
+                token = match.group(1)
+                fmt = "%Y-%m-%d" if "-" in token else "%Y%m%d"
+                return dt.datetime.strptime(token, fmt).date()
+    return dt.date.today()
 
 
 def load_runtime_config(environment: str | None = None, cluster: str | None = None) -> dict[str, Any]:
@@ -95,12 +110,23 @@ def run_job(spec_path: Path) -> int:
         "rejects": Path(paths_cfg.get("rejects_dir", "data/rejects")),
         "stage": Path(paths_cfg.get("stage_dir", "data/stage")),
         "audit": Path(paths_cfg.get("audit_dir", "data/audit")),
+        "control": Path(paths_cfg.get("control_dir", "data/control")),
     }
     for d in data_dirs.values():
         d.mkdir(parents=True, exist_ok=True)
 
+    control_file = Path(paths_cfg.get("control_file", str(data_dirs["control"] / "control.dat")))
+    run_date = resolve_run_date(control_file)
+    run_dt_compact = run_date.strftime("%Y%m%d")
+
     try:
-        logger.info("Job started", job_name=job_name, accelerators=list(accelerators.keys()))
+        logger.info(
+            "Job started",
+            job_name=job_name,
+            run_date=run_date.isoformat(),
+            run_dt_compact=run_dt_compact,
+            accelerators=list(accelerators.keys()),
+        )
 
         # TODO: Replace with generated LazyFrame scan/lookup/transform pipeline from YAML stages
         # - Read from data_dirs["inputs"] and data_dirs["lookups"]

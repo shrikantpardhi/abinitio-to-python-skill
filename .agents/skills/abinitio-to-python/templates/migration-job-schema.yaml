@@ -65,6 +65,8 @@ paths:
     rejects: "data/rejects"
     stage: "data/stage"
     audit: "data/audit"
+    control: "data/control"
+  control_file: "data/control/control.dat" # holds run date; defaults to current date if missing/empty
 
 inputs:
   # Supports consolidating multiple Ab Initio inputs or DB tables into one or more files

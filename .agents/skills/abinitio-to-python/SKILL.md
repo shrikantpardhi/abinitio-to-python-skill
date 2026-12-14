@@ -96,6 +96,7 @@ data/
   rejects/                       # reject / error port outputs
   stage/                         # intermediate staged files (if any)
   audit/                         # audit, control & reconciliation files
+  control/control.dat            # run date for date-related fields/inputs (defaults to current date if missing)
 src/
   main.py                           # job entrypoint (from templates/job_runner_template.py)
   adapters/dependencies_adapter.py  # from templates/dependencies_adapter_template.py

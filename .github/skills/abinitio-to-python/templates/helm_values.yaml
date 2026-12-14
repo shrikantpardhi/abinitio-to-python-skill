@@ -26,3 +26,4 @@ storage:
   rejectsPath: "/data/rejects"
   stagePath: "/data/stage"
   auditPath: "/data/audit"
+  controlPath: "/data/control"

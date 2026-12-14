@@ -10,6 +10,8 @@ paths:
   rejects_dir: "data/rejects"
   stage_dir: "data/stage"
   audit_dir: "data/audit"
+  control_dir: "data/control"
+  control_file: "data/control/control.dat"
 
 polars:
   streaming: true
