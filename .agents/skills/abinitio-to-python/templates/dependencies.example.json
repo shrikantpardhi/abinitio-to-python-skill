@@ -19,7 +19,7 @@
       "version": ">=1.0.0",
       "wheel": "wheels/corp_openshift_metrics-1.0.0-py3-none-any.whl",
       "module": "corp_metrics",
-      "purpose": "Harness Lightspeed & OpenShift telemetry hooks"
+      "purpose": "CI/CD & OpenShift telemetry hooks"
     }
   ],
   "base_dependencies": [

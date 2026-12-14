@@ -1,4 +1,4 @@
-"""Resource-efficient Polars/PyArrow batch job template for OpenShift & Harness Lightspeed."""
+"""Resource-efficient Polars/PyArrow batch job template for OpenShift & CI/CD."""
 
 from __future__ import annotations
 

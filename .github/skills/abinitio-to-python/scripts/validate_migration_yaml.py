@@ -57,8 +57,8 @@ def validate_spec(spec: dict[str, Any], check_deps_file: bool = False, base_dir:
     runtime = spec.get("runtime") or {}
     if runtime.get("platform") != "openshift":
         errors.append("runtime.platform must be 'openshift'")
-    if runtime.get("orchestrator") != "harness_lightspeed":
-        errors.append("runtime.orchestrator must be 'harness_lightspeed'")
+    if runtime.get("orchestrator") != "ci_cd":
+        errors.append("runtime.orchestrator must be 'ci_cd'")
     polars_cfg = runtime.get("polars") or {}
     if polars_cfg.get("streaming") is not True:
         errors.append("runtime.polars.streaming must be true for OpenShift memory efficiency")

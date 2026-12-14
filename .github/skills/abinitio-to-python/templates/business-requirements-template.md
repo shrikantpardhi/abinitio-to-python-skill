@@ -5,7 +5,7 @@
 - **Upstream Producers**: `<Systems/teams providing inputs>`
 - **Downstream Consumers**: `<Systems/teams consuming exact Ab Initio output files>`
 - **Execution Cadence & SLA**: `<Daily/Monthly/Batch window from .ksh/.cfg>`
-- **In Scope**: `<Migrating Ab Initio logic to OpenShift Python (Polars/PyArrow) orchestrated by Harness Lightspeed>`
+- **In Scope**: `<Migrating Ab Initio logic to OpenShift Python (Polars/PyArrow) orchestrated by CI/CD>`
 - **Out of Scope**: `<Upstream extract changes, downstream consumer changes>`
 
 ## 2. Business Rules Catalog
@@ -32,10 +32,10 @@
 |---|---|---|---|
 | | | | |
 
-## 5. Non-Functional Requirements (OpenShift & Harness Lightspeed)
+## 5. Non-Functional Requirements (OpenShift & CI/CD)
 - **Performance & Memory**: Must stream data within OpenShift pod limits (`<cpu_limit>`, `<memory_limit>`).
 - **Observability**: Structured job start/end, row-count, and error telemetry via the configured logging framework and accelerator wheels in `dependencies.json`.
-- **Reliability**: Atomic output writes and deterministic Harness Lightspeed exit codes (`0` = success, `1` = input/config error, `2` = runtime error, `3` = parity failure).
+- **Reliability**: Atomic output writes and deterministic CI/CD exit codes (`0` = success, `1` = input/config error, `2` = runtime error, `3` = parity failure).
 
 ## 6. Acceptance Criteria
 | Criteria ID | Description | Verification Method |

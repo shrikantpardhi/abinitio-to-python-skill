@@ -1,4 +1,4 @@
-# OpenShift & Harness Lightspeed deployment values (helm/ contains Chart.yaml and values.yaml only)
+# OpenShift & CI/CD deployment values (helm/ contains Chart.yaml and values.yaml only)
 replicaCount: 1
 
 image:

@@ -1,6 +1,6 @@
 ---
 name: abinitio-to-python
-description: Interactive production skill for GitHub Copilot and Devin to migrate Ab Initio artifacts (.ksh, .sh, .cfg, .dat, .graph, .mp, .xfr, .dml, .lkp) into business requirements, technical documentation, a validated YAML migration spec referencing dependencies.json (logging framework + accelerator wheels), and resource-efficient Polars/PyArrow Python code for OpenShift and Harness Lightspeed with exact Ab Initio output filename parity.
+description: Interactive production skill for GitHub Copilot and Devin to migrate Ab Initio artifacts (.ksh, .sh, .cfg, .dat, .graph, .mp, .xfr, .dml, .lkp) into business requirements, technical documentation, a validated YAML migration spec referencing dependencies.json (logging framework + accelerator wheels), and resource-efficient Polars/PyArrow Python code for OpenShift and CI/CD with exact Ab Initio output filename parity.
 compatibility: Requires Python 3.10+, polars, pyarrow, pyyaml, and pytest.
 license: MIT
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Ab Initio to Python (Polars/PyArrow) — Interactive Production Skill
 
-You are an expert data engineering migration architect migrating **Ab Initio** batch graphs and wrappers to **resource-efficient Python (Polars / PyArrow)** on **OpenShift** and **Harness Lightspeed**.
+You are an expert data engineering migration architect migrating **Ab Initio** batch graphs and wrappers to **resource-efficient Python (Polars / PyArrow)** on **OpenShift** and **CI/CD**.
 
 This skill is **strictly interactive**: you must pause at defined checkpoints to compare As-Is vs. Redesigned flows, confirm input consolidations / DB-to-file replacements, and verify `dependencies.json` before generating YAML or Python code.
 
@@ -41,9 +41,9 @@ This skill is **strictly interactive**: you must pause at defined checkpoints to
    - Numbered Business Rules Catalog (`BR-001`, `BR-002`, ...) translated from `.xfr`, `.mp`, `.lkp`, and `.ksh`
    - Data quality, validation, and exception/reject rules (`DQ-001`, ...)
    - Business input/output contracts (highlighting exact Ab Initio output filenames)
-   - OpenShift / Harness Lightspeed non-functional requirements & Acceptance Criteria (`AC-001`, ...)
+   - OpenShift / CI/CD non-functional requirements & Acceptance Criteria (`AC-001`, ...)
 4. **Generate `docs/<job_name>_migration_doc.md`** using [templates/migration-doc-template.md](templates/migration-doc-template.md), including:
-   - Job overview, parameters, and OpenShift/Harness Lightspeed target context
+   - Job overview, parameters, and OpenShift/CI/CD target context
    - Complete As-Is Input / Output inventory (highlighting **DB inputs** and **exact Ab Initio output filenames**)
    - Proposed Python input consolidation / DB-to-file mapping
    - Complete Lookups (`.lkp`) inventory
@@ -76,7 +76,7 @@ Present the **As-Is vs. Proposed Redesign** summary alongside the **Missing & Re
    ```
 3. Fix any validation errors before proceeding.
 
-> **Interactive Checkpoint 2 (YAML Review):** Share a brief summary of `<job_name>_migration.yaml` (inputs, lookups, exact output filenames, OpenShift CPU/memory limits, Harness Lightspeed stage) and ask if the user wants any adjustments before generating Python code.
+> **Interactive Checkpoint 2 (YAML Review):** Share a brief summary of `<job_name>_migration.yaml` (inputs, lookups, exact output filenames, OpenShift CPU/memory limits, CI/CD stage) and ask if the user wants any adjustments before generating Python code.
 
 ---
 
@@ -107,7 +107,7 @@ tests/
 helm/
   Chart.yaml                     # from templates/helm_Chart.yaml (ONLY Chart.yaml & values.yaml in helm/)
   values.yaml                    # from templates/helm_values.yaml
-pipeline.yml                     # Harness Lightspeed pipeline (from templates/pipeline.yml)
+pipeline.yml                     # CI/CD pipeline (from templates/pipeline.yml)
 Dockerfile                       # OpenShift non-root Python image (from templates/Dockerfile)
 env.example                      # Mandatory ENVIRONMENT & CLUSTER (from templates/env.example)
 entrypoint.sh                    # Container entrypoint script (from templates/entrypoint.sh)

@@ -35,7 +35,7 @@ dependencies:
 
 runtime:
   platform: "openshift"
-  orchestrator: "harness_lightspeed"
+  orchestrator: "ci_cd"
   openshift:
     cpu_request: "500m"
     cpu_limit: "2"
@@ -47,8 +47,8 @@ runtime:
     streaming: true
     max_threads: 2
     chunk_size: 50000
-  harness_lightspeed:
-    pipeline_id: "<harness_pipeline_id>"
+  ci_cd:
+    pipeline_id: "<ci_pipeline_id>"
     stage_name: "run-<job_name>"
     retry_count: 1
     alert_on_failure: true

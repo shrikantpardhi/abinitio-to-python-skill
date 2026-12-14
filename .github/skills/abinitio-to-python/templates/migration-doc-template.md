@@ -4,7 +4,7 @@
 - **Source Wrapper(s)**: `<.ksh / .sh files>`
 - **Source Graph(s)**: `<.mp / .graph files>`
 - **Configuration / Data Files**: `<.cfg / .dat files>`
-- **Target Platform**: Python (Polars / PyArrow) on OpenShift + Harness Lightspeed
+- **Target Platform**: Python (Polars / PyArrow) on OpenShift + CI/CD
 - **Dependencies Config**: `<dependencies.json path>`
 - **Key Redesign Highlights**:
   - `<e.g., Consolidated 3 Ab Initio inputs into 1 Parquet/CSV input file>`

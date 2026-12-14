@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Interactive Ab Initio to Python (Polars/PyArrow) migration workflow for OpenShift & Harness Lightspeed.
+description: Interactive Ab Initio to Python (Polars/PyArrow) migration workflow for OpenShift & CI/CD.
 ---
 
 Use the `abinitio-to-python` skill in `.github/skills/abinitio-to-python/SKILL.md`.

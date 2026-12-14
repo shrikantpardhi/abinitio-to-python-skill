@@ -10,7 +10,7 @@ Use the `abinitio-to-python` skill (`.agents/skills/abinitio-to-python/SKILL.md`
    - Present all missing/required items (`REQ-*` from Section 7 of `docs/<job_name>_migration_doc.md`) alongside the As-Is vs. Proposed Python redesign table.
    - Wait for the user's response, record their decisions in `docs/`, and proceed strictly according to their answers.
 3. **YAML Job Spec & Validation (Phase 3)**:
-   - Generate `<job_name>_migration.yaml` referencing `dependencies.json`, OpenShift resource limits, Harness Lightspeed metadata, and **exact Ab Initio output filenames**.
+   - Generate `<job_name>_migration.yaml` referencing `dependencies.json`, OpenShift resource limits, CI/CD metadata, and **exact Ab Initio output filenames**.
    - Validate with `python .agents/skills/abinitio-to-python/scripts/validate_migration_yaml.py <job_name>_migration.yaml --check-deps-file`.
    - Confirm YAML summary with the user if any runtime/input values were inferred.
 4. **Python Implementation, Configs, JIL, Helm & Parity Tests (Phase 4)**:

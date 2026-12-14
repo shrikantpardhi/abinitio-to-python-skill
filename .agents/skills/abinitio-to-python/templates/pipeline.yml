@@ -1,4 +1,4 @@
-# Harness Lightspeed Pipeline Definition
+# CI/CD Pipeline Definition
 pipeline:
   name: "<job_name>-migration"
   identifier: "<job_name>_migration"

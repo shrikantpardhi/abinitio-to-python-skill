@@ -1,4 +1,4 @@
-# Polars / PyArrow Patterns for OpenShift & Harness Lightspeed
+# Polars / PyArrow Patterns for OpenShift & CI/CD
 
 Use these patterns when generating Python migration code from the YAML job specification.
 
@@ -42,9 +42,9 @@ Use these patterns when generating Python migration code from the YAML job speci
 - Read logging framework and accelerator wheel configuration from `dependencies.json` / YAML `dependencies`.
 - Isolate external/internal wheel imports in `src/adapters/dependencies_adapter.py`:
   - `get_logger(job_name, config)`: initializes the separate logging framework (or falls back to structured JSON logging if running locally without the wheel).
-  - `get_accelerators(config)`: exposes registered accelerator wheel helpers (file I/O, DML reader, metrics emitter, Harness Lightspeed hooks).
+  - `get_accelerators(config)`: exposes registered accelerator wheel helpers (file I/O, DML reader, metrics emitter, CI/CD hooks).
 
-## 4. Harness Lightspeed Integration
+## 4. CI/CD Integration
 - Emit structured start/stage/end events and row-count/duration metrics via the logging framework.
 - Return deterministic exit codes:
   - `0`: Success (all outputs written and parity checks passed)
