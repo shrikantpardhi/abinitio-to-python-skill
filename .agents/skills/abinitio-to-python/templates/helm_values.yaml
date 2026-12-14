@@ -1,0 +1,28 @@
+# OpenShift & Harness Lightspeed deployment values (helm/ contains Chart.yaml and values.yaml only)
+replicaCount: 1
+
+image:
+  repository: "<registry>/<job_name>"
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+env:
+  ENVIRONMENT: "uat"
+  CLUSTER: "gt1ecsuat1"
+  POLARS_MAX_THREADS: "2"
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "512Mi"
+  limits:
+    cpu: "2"
+    memory: "2Gi"
+
+storage:
+  inputsPath: "/data/inputs"
+  lookupsPath: "/data/lookups"
+  outputsPath: "/data/outputs"
+  rejectsPath: "/data/rejects"
+  stagePath: "/data/stage"
+  auditPath: "/data/audit"

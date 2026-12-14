@@ -1,0 +1,15 @@
+/* ----------------- <JOB_NAME> Autosys JIL ----------------- */
+insert_job: <AUTOSYS_JOB_NAME>
+job_type: CMD
+command: python -m src.main
+machine: <AUTOSYS_MACHINE_OR_AGENT>
+owner: <SERVICE_ACCOUNT>
+permission: gx,wx
+date_conditions: 1
+days_of_week: all
+start_times: "02:00"
+description: "Migrated from Ab Initio <wrapper.ksh> (<graph.mp>)"
+std_out_file: "${LOG_DIR}/<job_name>.out"
+std_err_file: "${LOG_DIR}/<job_name>.err"
+alarm_if_fail: 1
+max_run_alarm: 60

@@ -1,0 +1,17 @@
+# Base configuration shared across environments
+app:
+  name: "<job_name>"
+  dependencies_file: "dependencies.json"
+
+paths:
+  inputs_dir: "data/inputs"
+  lookups_dir: "data/lookups"
+  outputs_dir: "data/outputs"
+  rejects_dir: "data/rejects"
+  stage_dir: "data/stage"
+  audit_dir: "data/audit"
+
+polars:
+  streaming: true
+  max_threads: 2
+  chunk_size: 50000

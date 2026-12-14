@@ -1,0 +1,6 @@
+apiVersion: v2
+name: <job_name>
+description: OpenShift Helm chart for <job_name> Ab Initio to Python migration
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

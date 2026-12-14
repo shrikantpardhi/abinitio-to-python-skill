@@ -1,0 +1,10 @@
+# Core runtime & testing dependencies
+polars>=1.0.0
+pyarrow>=15.0.0
+pyyaml>=6.0.0
+pytest>=8.0.0
+
+# Internal logging framework & accelerator wheels (see dependencies.json)
+# ./wheels/corp_logging_framework-1.0.0-py3-none-any.whl
+# ./wheels/corp_file_accelerator-1.0.0-py3-none-any.whl
+# ./wheels/corp_openshift_metrics-1.0.0-py3-none-any.whl

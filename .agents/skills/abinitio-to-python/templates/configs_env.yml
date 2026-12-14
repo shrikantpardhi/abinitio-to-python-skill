@@ -1,0 +1,16 @@
+# Local dev environment overrides (merges on top of configs/base.yaml)
+env: "dev-local"
+
+logging:
+  level: "DEBUG"
+
+paths:
+  inputs_dir: "data/inputs"
+  lookups_dir: "data/lookups"
+  outputs_dir: "data/outputs"
+  rejects_dir: "data/rejects"
+  stage_dir: "data/stage"
+  audit_dir: "data/audit"
+
+polars:
+  max_threads: 2

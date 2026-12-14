@@ -1,0 +1,41 @@
+# Harness Lightspeed Pipeline Definition
+pipeline:
+  name: "<job_name>-migration"
+  identifier: "<job_name>_migration"
+  stages:
+    - stage:
+        name: "Build and Test"
+        identifier: "build_and_test"
+        type: CI
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: "Run Parity Tests"
+                  identifier: "run_parity_tests"
+                  spec:
+                    shell: Sh
+                    command: |
+                      pytest tests/test_<job_name>_parity.py
+              - step:
+                  type: BuildAndPushDockerRegistry
+                  name: "Build and Push Image"
+                  identifier: "build_and_push"
+                  spec:
+                    dockerfile: Dockerfile
+    - stage:
+        name: "Deploy to OpenShift"
+        identifier: "deploy_openshift"
+        type: Deployment
+        spec:
+          serviceConfig:
+            serviceRef: "<job_name>"
+          manifests:
+            - manifest:
+                identifier: "helm_chart"
+                type: HelmChart
+                spec:
+                  chartPath: "helm"
+                  valuesPaths:
+                    - "helm/values.yaml"

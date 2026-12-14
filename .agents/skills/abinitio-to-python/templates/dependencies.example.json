@@ -1,0 +1,30 @@
+{
+  "logging": {
+    "package": "corp-logging-framework",
+    "version": ">=1.0.0",
+    "wheel": "wheels/corp_logging_framework-1.0.0-py3-none-any.whl",
+    "module": "corp_logging",
+    "init_function": "setup_logger"
+  },
+  "accelerator_wheels": [
+    {
+      "name": "corp-file-accelerator",
+      "version": ">=1.0.0",
+      "wheel": "wheels/corp_file_accelerator-1.0.0-py3-none-any.whl",
+      "module": "corp_file_accel",
+      "purpose": "Standardized file I/O, atomic writes, and checksums"
+    },
+    {
+      "name": "corp-openshift-metrics",
+      "version": ">=1.0.0",
+      "wheel": "wheels/corp_openshift_metrics-1.0.0-py3-none-any.whl",
+      "module": "corp_metrics",
+      "purpose": "Harness Lightspeed & OpenShift telemetry hooks"
+    }
+  ],
+  "base_dependencies": [
+    "polars>=1.0.0",
+    "pyarrow>=15.0.0",
+    "pyyaml>=6.0.0"
+  ]
+}
